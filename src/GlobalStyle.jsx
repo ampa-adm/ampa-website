@@ -1,70 +1,59 @@
-import { createGlobalStyle } from "styled-components";
+import { createGlobalStyle } from 'styled-components';
 
 export const GlobalStyle = createGlobalStyle`
-    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
-
     *, *::before, *::after {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
     }
 
-    html {
-        scroll-behavior: smooth;
-    }
+    html { -webkit-text-size-adjust: 100%; }
 
     body {
-        background: ${({ theme }) => theme.colors.offwhite};
-        color: ${({ theme }) => theme.colors.dark};
-        font-family: ${({ theme }) => theme.fonts.sans};
-        overflow-x: hidden;
+        background: ${({ theme }) => theme.colors.paper};
+        color: ${({ theme }) => theme.colors.ink};
+        font-family: ${({ theme }) => theme.font};
+        font-size: 12pt;
+        line-height: 1.5;
+        font-kerning: normal;
+        -webkit-font-smoothing: antialiased;
     }
 
-    @keyframes fadeUp {
-        from {
-            opacity: 0;
-            transform: translateY(24px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    h1, h2, h3, h4, button, input, textarea, select { font-family: inherit; }
+
+    a {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.15em;
     }
 
-    @keyframes pulse {
-        0%, 100% {
-            opacity: 1;
-            transform: scale(1);
-        }
-        50% {
-            opacity: 0.5;
-            transform: scale(0.8);
-        }
+    :focus-visible {
+        outline: 2px solid ${({ theme }) => theme.colors.ink};
+        outline-offset: 2px;
     }
 
-    @keyframes floatCard {
-        0%, 100% {
-            transform: translate(-50%, -50%) translateY(0);
-        }
-        50% {
-            transform: translate(-50%, -50%) translateY(-16px);
-        }
+    .visually-hidden {
+        position: absolute !important;
+        width: 1px; height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
     }
 
-    .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.7s ease, transform 0.7s ease;
+    .skip-link {
+        position: absolute;
+        left: 16px;
+        top: -100px;
+        z-index: 100;
+        padding: 8px 12px;
+        background: ${({ theme }) => theme.colors.paper};
+        border: 1px solid ${({ theme }) => theme.colors.ink};
     }
+    .skip-link:focus { top: 12px; }
 
-    .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    @media (max-width: 900px) {
-        body {
-            padding: 0;
-        }
+    @page { size: A4; margin: 0; }
+    @media print {
+        .no-print { display: none !important; }
     }
 `;
