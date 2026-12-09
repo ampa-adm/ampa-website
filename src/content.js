@@ -38,7 +38,7 @@ export const capa = {
 
 export const resumo = {
     texto:
-        'Entre uma consulta e a próxima, o paciente anticoagulado passa semanas sozinho com um remédio que exige atenção diária. O AMPA (Aplicativo de Monitoramento para Pacientes Anticoagulados) preenche esses dias de silêncio: aproxima paciente e equipe de saúde pelo WhatsApp e leva à consulta seguinte o que aconteceu no intervalo. Nascido na Universidade Federal de Uberlândia, o projeto venceu a 1ª temporada de 2026 do Sebrae Supernova e está entre os oito finalistas do edital Inspirando Cuidado 2026, do Instituto Sabin.',
+        'Entre uma consulta e a próxima, o paciente anticoagulado passa semanas sozinho com um remédio que exige atenção diária. O AMPA (Aplicativo de Monitoramento para Pacientes Anticoagulados) ==preenche esses dias de silêncio==: aproxima paciente e equipe de saúde pelo WhatsApp e leva à consulta seguinte o que aconteceu no intervalo. Nascido na Universidade Federal de Uberlândia, o projeto venceu a 1ª temporada de 2026 do Sebrae Supernova e está entre os oito finalistas do edital Inspirando Cuidado 2026, do Instituto Sabin.',
     palavrasChave: ['anticoagulação', 'monitoramento remoto', 'saúde digital'],
 };
 
@@ -47,6 +47,7 @@ export const resumo = {
  * Blocos possíveis: string (parágrafo), { sub }, { quadro }, { lembrete }.
  * Num parágrafo, {quadro:id} vira "Quadro N", com N do quadro que tem esse id.
  * { partes: [...] } é um parágrafo com links: strings e { texto, href }.
+ * ==frase== marca a frase com marca-texto animado ao rolar a página.
  *
  * Tom: um gostinho do AMPA, não um manual. Nada de detalhar fluxo,
  * arquitetura ou regras internas; isso fica para a demonstração.
@@ -58,8 +59,8 @@ export const secoes = [
         id: 'silencio',
         titulo: 'Os dias de silêncio',
         blocos: [
-            'A consulta termina. O paciente sai com uma nova dose de anticoagulante e um retorno marcado para dali a algumas semanas. No intervalo, uma dose esquecida ou um remédio novo bastam para desequilibrar o tratamento, e a complicação raramente avisa antes de aparecer.',
-            'Do outro lado, o profissional chega à consulta seguinte sem saber o que aconteceu nesses dias. São os dias de silêncio do tratamento.',
+            'A consulta termina. O paciente sai com uma nova dose de anticoagulante e um retorno marcado para dali a algumas semanas. No intervalo, uma dose esquecida ou um remédio novo bastam para desequilibrar o tratamento, e ==a complicação raramente avisa antes de aparecer==.',
+            'Do outro lado, o profissional chega à consulta seguinte sem saber o que aconteceu nesses dias. ==São os dias de silêncio do tratamento.==',
         ],
     },
     {
@@ -84,7 +85,7 @@ export const secoes = [
                     fonte: 'Elaborado pelos autores (2026), com base nas fontes indicadas.',
                 },
             },
-            'No mesmo ambulatório do HC-UFU, 71,8% dos pacientes tinham renda de até um salário mínimo (Almeida Neto et al., 2016): para chegar a quem mais precisa, o acompanhamento tem de ser simples e de baixo custo. E há sinais de que a tecnologia ajuda. Em um ensaio clínico em Ijuí (RS), pacientes apoiados por um aplicativo tiveram menos sangramentos em seis meses (Moraes; Winkelmann; Colet, 2022).',
+            'No mesmo ambulatório do HC-UFU, 71,8% dos pacientes tinham renda de até um salário mínimo (Almeida Neto et al., 2016): para chegar a quem mais precisa, ==o acompanhamento tem de ser simples e de baixo custo==. E há sinais de que a tecnologia ajuda. Em um ensaio clínico em Ijuí (RS), ==pacientes apoiados por um aplicativo tiveram menos sangramentos em seis meses== (Moraes; Winkelmann; Colet, 2022).',
         ],
     },
     {
@@ -105,14 +106,14 @@ export const secoes = [
                     fonte,
                 },
             },
-            'O cuidado deixa de ser um evento e passa a ser um processo.',
+            '==O cuidado deixa de ser um evento e passa a ser um processo.==',
         ],
     },
     {
         id: 'seguranca',
         titulo: 'Segurança em primeiro lugar',
         blocos: [
-            'No AMPA, a tecnologia ajuda a entender o paciente, mas quem orienta é sempre o profissional de saúde. Os dados de saúde recebem o cuidado que a Lei Geral de Proteção de Dados exige.',
+            'No AMPA, a tecnologia ajuda a entender o paciente, mas ==quem orienta é sempre o profissional de saúde==. Os dados de saúde recebem o cuidado que a Lei Geral de Proteção de Dados exige.',
         ],
     },
     {

@@ -6,6 +6,8 @@ import {
 import {
     Sheet, SectionTitle, CenteredTitle, Subsection, Value, ReminderNote, Quadro,
 } from './abnt.jsx';
+import Reveal from './Reveal.jsx';
+import { marcar } from '../lib/marcar.jsx';
 
 /* ---------- Capa ---------- */
 
@@ -37,19 +39,21 @@ export function Capa() {
     return (
         <Sheet id="capa" page={pagina('capa')} showNumber={false}>
             <CoverBox>
-                <div>
+                <Reveal>
                     <h1>{capa.titulo}</h1>
                     <p className="sub" style={{ textIndent: 0, textAlign: 'left' }}>{capa.subtitulo}</p>
-                </div>
-                <div className="meta">
+                </Reveal>
+                <Reveal className="meta" delay={150}>
                     {capa.autores && <p><Value v={capa.autores} /></p>}
                     <p>{capa.afiliacao}</p>
                     <p><Value v={capa.orientacao} /></p>
-                </div>
-                <p className="natureza">{capa.natureza}</p>
+                </Reveal>
+                <Reveal as="p" className="natureza" delay={300}>{capa.natureza}</Reveal>
                 {/* Tabela de identificação: elemento da capa, sem numeração de ilustração */}
-                <Quadro quadro={{ colunas: ['Item', 'Descrição'], linhas: capa.identificacao }} />
-                <p className="local" style={{ textIndent: 0, textAlign: 'left' }}>{capa.localAno}</p>
+                <Reveal delay={450}>
+                    <Quadro quadro={{ colunas: ['Item', 'Descrição'], linhas: capa.identificacao }} />
+                </Reveal>
+                <Reveal as="p" className="local" style={{ textIndent: 0, textAlign: 'left' }}>{capa.localAno}</Reveal>
             </CoverBox>
         </Sheet>
     );
@@ -62,10 +66,10 @@ export function Resumo() {
         <Sheet id="resumo" page={pagina('resumo')} aria-labelledby="t-resumo">
             <CenteredTitle id="t-resumo">Resumo</CenteredTitle>
             {/* Resumo em parágrafo único, sem recuo, espaço simples (NBR 6028) */}
-            <p style={{ textIndent: 0, lineHeight: 1.5 }}>{resumo.texto}</p>
-            <p style={{ textIndent: 0, marginTop: '1.5em' }}>
+            <Reveal as="p" style={{ textIndent: 0, lineHeight: 1.5 }}>{marcar(resumo.texto)}</Reveal>
+            <Reveal as="p" style={{ textIndent: 0, marginTop: '1.5em' }}>
                 <b>Palavras-chave:</b> {resumo.palavrasChave.join('; ')}.
-            </p>
+            </Reveal>
         </Sheet>
     );
 }
@@ -93,14 +97,14 @@ export function Sumario() {
             <CenteredTitle id="t-sumario">Sumário</CenteredTitle>
             <nav aria-labelledby="t-sumario">
                 <Toc>
-                    {sumario.map((s) => (
-                        <li key={s.id}>
+                    {sumario.map((s, i) => (
+                        <Reveal as="li" key={s.id} delay={i * 60}>
                             <a href={`#${s.id}`}>
                                 <span>{s.numero}</span>
                                 <span className="t primary">{s.titulo}</span>
                                 <span>{pagina(s.id)}</span>
                             </a>
-                        </li>
+                        </Reveal>
                     ))}
                 </Toc>
             </nav>
@@ -143,21 +147,21 @@ function numerar() {
 }
 
 function Bloco({ bloco, secaoNumero }) {
-    if (typeof bloco === 'string') return <p>{bloco}</p>;
+    if (typeof bloco === 'string') return <Reveal as="p">{marcar(bloco)}</Reveal>;
     if (bloco.partes) {
         return (
-            <p>
+            <Reveal as="p">
                 {bloco.partes.map((parte, i) =>
                     typeof parte === 'string'
-                        ? parte
+                        ? <span key={i}>{marcar(parte)}</span>
                         : <a key={i} href={parte.href} {...(parte.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{parte.texto}</a>,
                 )}
-            </p>
+            </Reveal>
         );
     }
-    if (bloco.sub) return <Subsection>{secaoNumero}.{bloco.n} {bloco.sub}</Subsection>;
-    if (bloco.quadro) return <Quadro n={bloco.n} quadro={bloco.quadro} />;
-    if (bloco.lembrete) return <ReminderNote><Value v={bloco.lembrete} /></ReminderNote>;
+    if (bloco.sub) return <Reveal><Subsection>{secaoNumero}.{bloco.n} {bloco.sub}</Subsection></Reveal>;
+    if (bloco.quadro) return <Reveal><Quadro n={bloco.n} quadro={bloco.quadro} /></Reveal>;
+    if (bloco.lembrete) return <Reveal><ReminderNote><Value v={bloco.lembrete} /></ReminderNote></Reveal>;
     return null;
 }
 
@@ -167,7 +171,9 @@ export function Secoes() {
         const numero = String(i + 1);
         return (
             <Sheet key={s.id} id={s.id} page={pagina(s.id)} aria-labelledby={`t-${s.id}`}>
-                <SectionTitle id={`t-${s.id}`} numero={numero}>{s.titulo}</SectionTitle>
+                <Reveal>
+                    <SectionTitle id={`t-${s.id}`} numero={numero}>{s.titulo}</SectionTitle>
+                </Reveal>
                 {blocosNumerados[i].map((b, k) => (
                     <Bloco key={k} bloco={b} secaoNumero={numero} />
                 ))}
@@ -195,11 +201,11 @@ export function Referencias() {
             <CenteredTitle id="t-referencias">Referências</CenteredTitle>
             <RefList>
                 {ordenadas.map((r) => (
-                    <li key={r.id}>
+                    <Reveal as="li" key={r.id}>
                         {r.partes.map((parte, i) =>
                             typeof parte === 'string' ? parte : <b key={i}>{parte.b}</b>,
                         )}
-                    </li>
+                    </Reveal>
                 ))}
             </RefList>
         </Sheet>
