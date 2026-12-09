@@ -5,6 +5,8 @@ export const theme = {
         rule: '#D9D9D9', // só linhas internas de tabelas
         paper: '#FFFFFF',
         reminder: '#C00000', // lembretes de dados pendentes (temporário)
+        marker: '#EA736E', // marca-texto das frases em destaque
+        markerText: '#F5F1EC', // texto sobre o marca-texto
     },
     // Uma só família. Charter quando instalada (macOS); Charis SIL, derivada da Charter, carregada da web.
     font: "Charter, 'Bitstream Charter', 'Charis SIL', 'Sitka Text', Cambria, Georgia, serif",
